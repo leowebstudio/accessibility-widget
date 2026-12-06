@@ -1,0 +1,33 @@
+{
+  "name": "@leowebstudio/accessibility-widget",
+  "version": "1.0.0",
+  "description": "Lightweight, zero-dependency Web Component giving website visitors persistent accessibility display and reading controls.",
+  "main": "dist/a11y-widget.min.js",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "terser src/a11y-widget.js -c -m --comments '/Leo Web Studio/' -o dist/a11y-widget.min.js && terser src/a11y-preload.js -c -m -o dist/a11y-preload.min.js"
+  },
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "web-component",
+    "widget",
+    "astro",
+    "nextjs",
+    "vanilla-js"
+  ],
+  "homepage": "https://leowebstudio.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leowebstudio/accessibility-widget.git"
+  },
+  "author": "Leo Wang <info@leowebstudio.com> (https://leowebstudio.com)",
+  "license": "MIT",
+  "devDependencies": {
+    "terser": "^5.36.0"
+  }
+}
