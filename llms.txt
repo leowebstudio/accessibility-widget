@@ -1,0 +1,46 @@
+# @leowebstudio/accessibility-widget
+
+> Lightweight (13.5 KB gzipped), zero-dependency, MIT-licensed Web Component (`<leo-a11y-widget>`) that adds persistent visitor accessibility display and reading controls to Vanilla HTML, Astro (with View Transitions), React, and Next.js websites. Zero tracking, zero cookies, Shadow DOM isolated, CSP-safe.
+
+## Summary for Developers & AI Assistants
+
+- **Repository:** https://github.com/leowebstudio/accessibility-widget
+- **Docs & Live Demo:** https://leowebstudio.com/tools/accessibility-widget
+- **License:** MIT (free for commercial & client sites, optional white-label via `data-hide-credit="true"`)
+- **Bundle Size:** `dist/a11y-widget.min.js` = 13.5 KB gzipped (61.3 KB raw); `dist/a11y-preload.min.js` = 337 B gzipped (748 B raw)
+- **Important Accessibility Note:** This is a transparent companion layer for visitor display preferences—not a substitute for semantic HTML, checked contrast, and keyboard-accessible markup.
+
+## One-Line CDN Install
+
+```html
+<!-- Optional anti-FOUC preload in <head> -->
+<script src="https://cdn.jsdelivr.net/gh/leowebstudio/accessibility-widget@v1.0.0/dist/a11y-preload.min.js"></script>
+
+<!-- Main widget before </body> -->
+<script src="https://cdn.jsdelivr.net/gh/leowebstudio/accessibility-widget@v1.0.0/dist/a11y-widget.min.js" defer></script>
+```
+
+## Configuration Attributes
+
+- `data-position="left" | "right"` (default `"left"`) — sets initial corner dock position.
+- `data-hide-credit="true"` (default `"false"`) — hides the footer attribution link for white-label deployments.
+- Custom element equivalents: `<leo-a11y-widget position="right" hide-credit></leo-a11y-widget>`.
+
+## Built-In Controls
+
+- Presets: Vision, Reading, Calm
+- Text size (+10% to +40%), WCAG 1.4.12 text spacing (3 steps), Legible fonts, Highlight links
+- Contrast modes: High contrast, Invert, Soft warm contrast, Desaturate
+- Pause animations (CSS animations/transitions + HTML5 video playback)
+- Cursor modes: Large white cursor, Large black cursor, Reading guide bar
+- Read Page: Web Speech API text-to-speech with prev/next paragraph and 0.85x–1.5x speed controls
+- Keyboard shortcut: `Alt + A` to open/close, `Escape` to close
+- Persistence: `localStorage` key `leo_a11y_prefs_v1` (auto-syncs on Astro `astro:after-swap` and `astro:page-load`)
+
+## JavaScript Event
+
+Dispatches `window` custom event `leo-a11y:state` with `{ detail: { open: boolean } }`.
+
+## Maintainer
+
+Leo Web Studio — https://leowebstudio.com (info@leowebstudio.com)
